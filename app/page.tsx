@@ -1,215 +1,78 @@
-const capabilities = [
-  "Android / Kotlin",
-  "iOS / Swift",
-  "React Native",
-  "Flutter",
-  "Jetpack Compose",
-  "GraphQL / Apollo",
-  "Mobile DevOps",
-  "Architecture",
+const skills = [
+  ["K", "Kotlin", "Android native"], ["S", "Swift", "iOS native"],
+  ["RN", "React Native", "Cross-platform"], ["F", "Flutter", "Cross-platform"],
+  ["JC", "Jetpack Compose", "Modern Android UI"], ["G", "GraphQL", "Apollo · REST"],
+  ["CI", "Mobile DevOps", "Fastlane · Bitrise"], ["AI", "GenAI", "Agentic workflows"],
 ];
 
-const caseStudies = [
-  {
-    index: "01",
-    company: "Walmart",
-    role: "Staff Software Engineer · Android",
-    title: "A reactive data layer built for retail at massive scale.",
-    description:
-      "Designed a reusable GraphQL and Apollo service module with Kotlin Coroutines and Flow, giving multiple product teams a consistent, testable way to move data through the app.",
-    stats: ["5+ app features", "30% faster integration", "85%+ test coverage"],
-    theme: "lime",
-  },
-  {
-    index: "02",
-    company: "mDoc GmbH",
-    role: "Mobile Architect · Cross-platform",
-    title: "One healthcare platform. Many distinct clinic experiences.",
-    description:
-      "Architected a multi-brand React Native system with shared UI, reusable components, and per-clinic theming—while establishing architecture standards for a six-person team.",
-    stats: ["6 engineers", "iOS + Android", "WCAG accessible"],
-    theme: "violet",
-  },
-  {
-    index: "03",
-    company: "Routematic",
-    role: "Tech Lead · Mobile",
-    title: "A reliable daily commute in the hands of 50,000+ people.",
-    description:
-      "Led the full Android product lifecycle—from architecture and real-time route tracking to QA, signing, and Play Store release management.",
-    stats: ["50K+ daily users", "End-to-end ownership", "Real-time mobility"],
-    theme: "blue",
-  },
+const work = [
+  { number: "01", company: "Walmart", title: "Data at retail scale", body: "A reusable GraphQL service layer powered by Kotlin Coroutines and Flow—adopted across 5+ app features and backed by 85%+ test coverage.", metric: "30%", label: "faster API integration", accent: "lime" },
+  { number: "02", company: "mDoc GmbH", title: "One platform, many clinics", body: "A multi-brand React Native architecture with shared UI, per-clinic theming, accessibility, and a system designed for a six-engineer team.", metric: "2.5y", label: "continuous delivery", accent: "purple" },
+  { number: "03", company: "Routematic", title: "Mobility people rely on", body: "End-to-end product leadership for a real-time transportation platform—from architecture through Play Store release.", metric: "50K+", label: "daily commuters", accent: "cyan" },
 ];
 
-const experience = [
-  ["2024 — 2025", "Walmart", "Staff Software Engineer · Android"],
-  ["2021 — 2023", "mDoc GmbH", "Mobile Architect"],
-  ["2017 — 2020", "Routematic", "Tech Lead · Mobile"],
-  ["2016 — 2017", "GoPaisa", "Lead Mobile Engineer"],
-  ["2012 — 2016", "Earlier chapters", "Android engineering & team leadership"],
+const timeline = [
+  ["2024—2025", "Walmart", "Staff Software Engineer · Android"],
+  ["2021—2023", "mDoc GmbH", "Mobile Architect"],
+  ["2017—2020", "Routematic", "Tech Lead · Mobile"],
+  ["2012—2017", "Product teams & startups", "Android Developer → Lead Mobile Engineer"],
 ];
-
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
-}
 
 export default function Home() {
-  return (
-    <main>
-      <nav className="nav shell" aria-label="Primary navigation">
-        <a className="wordmark" href="#top" aria-label="Nipun Mohan, home">
-          NM<span className="wordmark-dot">.</span>
-        </a>
-        <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-        </div>
-        <a className="nav-cta" href="mailto:nipunmohanan@gmail.com">
-          Let&apos;s talk <Arrow />
-        </a>
-      </nav>
+  return <main id="top">
+    <nav className="nav shell">
+      <a className="logo" href="#top">NM<span>+</span></a>
+      <div className="navlinks"><a href="#about">About me</a><a href="#skills">Skills</a><a href="#work">My work</a></div>
+      <a className="pill small" href="mailto:nipunmohanan@gmail.com">Let&apos;s talk <b>↗</b></a>
+    </nav>
 
-      <section className="hero shell" id="top">
-        <div className="hero-copy">
-          <div className="eyebrow-row">
-            <span className="status-dot" />
-            Bengaluru, India · Available for the right opportunity
-          </div>
-          <h1>
-            I architect mobile products that <span>move at scale.</span>
-          </h1>
-          <p className="hero-deck">
-            I&apos;m Nipun Mohan—a Mobile Architect and Staff Engineer with 14 years
-            of experience turning complex systems into fast, reliable, human
-            mobile experiences.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#work">
-              Explore selected work <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              className="button button-secondary"
-              href="/nipun-mohan-resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View résumé <Arrow />
-            </a>
-          </div>
+    <section className="hero shell">
+      <div className="aurora" />
+      <p className="overline">MOBILE ARCHITECT · STAFF ENGINEER</p>
+      <h1>I&apos;m <em>Nipun Mohan</em><br /><span>I build mobile systems.</span></h1>
+      <p className="intro">14 years turning ambitious product ideas into reliable Android, iOS and cross-platform experiences.</p>
+      <div className="hero-visual">
+        <div className="float-card fc-left"><small>CURRENT FOCUS</small><strong>Architecture at scale</strong><i><span /> Production ready</i></div>
+        <div className="phone phone-back"><div className="phone-notch" /><div className="app-dots"><i/><i/><i/></div><div className="app-lines"><b/><b/><b/></div></div>
+        <div className="phone phone-main">
+          <div className="phone-notch" /><div className="mobile-top"><span>NM</span><i>●</i></div>
+          <p>PLATFORM HEALTH</p><h3>Built to ship.<br/>Designed to last.</h3>
+          <div className="pulse-card"><div className="pulse-ring">14<small>YRS</small></div><div><small>SYSTEM STATUS</small><strong>Scalable</strong><span>● All layers healthy</span></div></div>
+          <div className="mobile-stats"><div><strong>4</strong><small>Platforms</small></div><div><strong>85%+</strong><small>Coverage</small></div></div>
+          <div className="mobile-nav"><span>⌂</span><span>▦</span><span>⌁</span><span>◎</span></div>
         </div>
-
-        <div className="device-stage" aria-label="Mobile architecture highlights">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="phone">
-            <div className="phone-top"><span>9:41</span><span className="island" /><span>•••</span></div>
-            <div className="app-screen">
-              <div className="app-header">
-                <span className="mini-label">SYSTEM STATUS</span>
-                <span className="avatar">NM</span>
-              </div>
-              <div className="app-title">Built to ship.<br />Designed to last.</div>
-              <div className="health-card">
-                <div className="ring"><span>14</span><small>YEARS</small></div>
-                <div><span className="mini-label">PLATFORM HEALTH</span><strong>Production grade</strong><small className="online"><i /> All systems scalable</small></div>
-              </div>
-              <div className="metric-grid">
-                <div><strong>85%+</strong><span>Test coverage</span></div>
-                <div><strong>5+</strong><span>Shared features</span></div>
-              </div>
-              <div className="architecture-card">
-                <span className="mini-label">ARCHITECTURE</span>
-                <div className="nodes"><i /><b /><i /><b /><i /></div>
-                <div className="arch-labels"><span>UI</span><span>Domain</span><span>Data</span></div>
-              </div>
-              <div className="tab-bar"><span className="active">⌂</span><span>◫</span><span>⌁</span><span>◎</span></div>
-            </div>
-          </div>
-          <div className="floating-card kotlin-card"><span>K</span><div><small>PRIMARY LANGUAGE</small><strong>Kotlin</strong></div></div>
-          <div className="floating-card scale-card"><span>↗</span><div><small>PRODUCT REACH</small><strong>Millions</strong></div></div>
-        </div>
-      </section>
-
-      <div className="capability-strip" aria-label="Technical capabilities">
-        <div className="strip-track">
-          {[...capabilities, ...capabilities].map((item, index) => (
-            <span key={`${item}-${index}`}>{item}<i>✦</i></span>
-          ))}
-        </div>
+        <div className="float-card fc-right"><span className="code-mark">&lt;/&gt;</span><div><small>PRIMARY STACK</small><strong>Kotlin + Swift</strong></div></div>
       </div>
+      <a className="scroll" href="#about">Scroll to explore <span>↓</span></a>
+    </section>
 
-      <section className="impact shell" id="about">
-        <div className="section-kicker">01 / Impact at a glance</div>
-        <div className="impact-grid">
-          <div className="impact-intro">
-            <h2>Engineering depth.<br />Product instinct.</h2>
-            <p>I connect architecture decisions to the things people actually feel: speed, reliability, accessibility, and a product that simply works.</p>
-          </div>
-          <div className="stat-card stat-lime"><strong>14</strong><span>years building<br />mobile products</span><i>Years</i></div>
-          <div className="stat-card"><strong>4</strong><span>mobile<br />platforms</span><i>Platforms</i></div>
-          <div className="stat-card"><strong>50K+</strong><span>daily commuters<br />supported</span><i>Users</i></div>
-        </div>
-      </section>
+    <section className="about shell" id="about">
+      <p className="section-tag">GET TO KNOW ME</p><h2>WHO AM I?</h2>
+      <div className="about-orbit">
+        <div className="mini-screen ms-one"><small>CODE QUALITY</small><strong>85%+</strong><span>test coverage</span></div>
+        <div className="about-copy"><p>I&apos;m a mobile architect who cares equally about clean systems and the people using them.</p><p>From Walmart-scale retail to accessible healthcare and real-time transportation, I make hard engineering problems feel simple.</p><a className="pill" href="/nipun-mohan-resume.pdf" target="_blank">View my résumé <b>↗</b></a></div>
+        <div className="mini-screen ms-two"><small>PRODUCT REACH</small><strong>Millions</strong><span>of app users</span></div>
+      </div>
+    </section>
 
-      <section className="work-section" id="work">
-        <div className="shell">
-          <div className="section-heading">
-            <div><div className="section-kicker light">02 / Selected systems</div><h2>Work that holds up<br />in the real world.</h2></div>
-            <p>Three chapters that show how I think—from platform foundations to everyday product impact.</p>
-          </div>
-          <div className="case-list">
-            {caseStudies.map((study) => (
-              <article className={`case-card ${study.theme}`} key={study.company}>
-                <div className="case-meta"><span>{study.index}</span><span>{study.role}</span></div>
-                <div className="case-main">
-                  <div><div className="company">{study.company}</div><h3>{study.title}</h3></div>
-                  <p>{study.description}</p>
-                </div>
-                <div className="case-footer">
-                  <div>{study.stats.map((stat) => <span key={stat}>{stat}</span>)}</div>
-                  <span className="case-arrow" aria-hidden="true">↗</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+    <section className="skills shell" id="skills">
+      <p className="section-tag">WHAT I WORK WITH</p><h2>MY TECH STACK</h2>
+      <div className="skills-grid">{skills.map(([icon,name,desc])=><div className="skill" key={name}><span>{icon}</span><div><strong>{name}</strong><small>{desc}</small></div></div>)}<div className="experience-card"><strong>14</strong><span>Years building<br/>mobile products</span><a href="#experience">View experience ↗</a></div></div>
+      <div className="skill-strip"><span>ADDITIONAL DEPTH</span><div>Clean Architecture</div><i>✦</i><div>Redux / BLoC</div><i>✦</i><div>Firebase / AWS</div><i>✦</i><div>App Store delivery</div></div>
+    </section>
 
-      <section className="toolkit shell">
-        <div className="section-kicker">03 / The toolkit</div>
-        <div className="toolkit-grid">
-          <div><h2>Native rigor.<br />Cross-platform reach.</h2><p>A pragmatic toolkit shaped by what a product needs—not by framework fashion.</p></div>
-          <div className="skill-groups">
-            <div><span>01</span><h3>Platforms</h3><p>Android · iOS · React Native · Flutter</p></div>
-            <div><span>02</span><h3>Architecture</h3><p>Clean Architecture · MVVM · Redux · BLoC · Modular systems</p></div>
-            <div><span>03</span><h3>Data & quality</h3><p>GraphQL · REST · Coroutines & Flow · Unit, integration & E2E</p></div>
-            <div><span>04</span><h3>Delivery</h3><p>Fastlane · Bitrise · CircleCI · Play Store · App Store</p></div>
-          </div>
-        </div>
-      </section>
+    <section className="work shell" id="work">
+      <div className="work-head"><div><p className="section-tag">SELECTED SYSTEMS</p><h2>THE WORK<br/>CLOSEST TO<br/><em>MY HEART</em></h2></div><p>Not just screens—platform decisions that helped teams move faster and products hold up under real-world pressure.</p></div>
+      <div className="project-stack">{work.map((item)=><article className={`project ${item.accent}`} key={item.company}>
+        <div className="project-copy"><span>{item.number} · {item.company}</span><h3>{item.title}</h3><p>{item.body}</p></div>
+        <div className="project-phone"><div className="project-notch"/><small>{item.company}</small><strong>{item.metric}</strong><span>{item.label}</span><div className="chart"><i/><i/><i/><i/></div></div>
+        <div className="project-metric"><strong>{item.metric}</strong><span>{item.label}</span></div>
+      </article>)}</div>
+    </section>
 
-      <section className="experience shell" id="experience">
-        <div className="section-kicker">04 / Experience</div>
-        <div className="experience-header"><h2>A career built<br />one release at a time.</h2><p>From early Android apps to platform architecture for global products.</p></div>
-        <div className="timeline">
-          {experience.map(([date, company, title]) => (
-            <div className="timeline-row" key={company}>
-              <span>{date}</span><strong>{company}</strong><p>{title}</p><i aria-hidden="true">↗</i>
-            </div>
-          ))}
-        </div>
-      </section>
+    <section className="experience shell" id="experience"><p className="section-tag">THE JOURNEY</p><h2>BUILT ONE RELEASE<br/>AT A TIME.</h2><div className="timeline">{timeline.map(([date,company,role])=><div key={company}><span>{date}</span><strong>{company}</strong><p>{role}</p><i>↗</i></div>)}</div></section>
 
-      <footer>
-        <div className="shell footer-inner">
-          <div className="footer-status"><span className="status-dot" /> Bengaluru · Open to building what&apos;s next</div>
-          <h2>Have a complex mobile problem?</h2>
-          <a className="footer-email" href="mailto:nipunmohanan@gmail.com">Let&apos;s make it feel simple. <Arrow /></a>
-          <div className="footer-bottom"><span>© 2026 Nipun Mohan</span><a href="#top">Back to top ↑</a></div>
-        </div>
-      </footer>
-    </main>
-  );
+    <section className="contact shell"><div className="contact-card"><p className="section-tag dark">LET&apos;S BUILD SOMETHING USEFUL</p><h2>HAVE A COMPLEX<br/>MOBILE PROBLEM?</h2><p>I&apos;m always happy to talk architecture, product engineering, or the next ambitious mobile idea.</p><a className="contact-button" href="mailto:nipunmohanan@gmail.com"><span>nipunmohanan@gmail.com</span><b>START A CONVERSATION ↗</b></a></div></section>
+    <footer className="shell"><span>© 2026 Nipun Mohan</span><a href="#top">Back to top ↑</a></footer>
+  </main>;
 }
