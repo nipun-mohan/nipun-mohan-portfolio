@@ -1,8 +1,17 @@
+import {
+  SiKotlin, SiSwift, SiReact, SiFlutter, SiJetpackcompose,
+  SiGraphql, SiFastlane, SiGithubcopilot,
+} from "react-icons/si";
+
 const skills = [
-  ["K", "Kotlin", "Android native"], ["S", "Swift", "iOS native"],
-  ["RN", "React Native", "Cross-platform"], ["F", "Flutter", "Cross-platform"],
-  ["JC", "Jetpack Compose", "Modern Android UI"], ["G", "GraphQL", "Apollo · REST"],
-  ["CI", "Mobile DevOps", "Fastlane · Bitrise"], ["AI", "GenAI", "Agentic workflows"],
+  { Icon: SiKotlin, name: "Kotlin", desc: "Android native", color: "#b57cff" },
+  { Icon: SiSwift, name: "Swift", desc: "iOS native", color: "#ff7043" },
+  { Icon: SiReact, name: "React Native", desc: "Cross-platform", color: "#61dafb" },
+  { Icon: SiFlutter, name: "Flutter", desc: "Cross-platform", color: "#54c5f8" },
+  { Icon: SiJetpackcompose, name: "Jetpack Compose", desc: "Modern Android UI", color: "#74d88b" },
+  { Icon: SiGraphql, name: "GraphQL", desc: "Apollo · REST", color: "#e535ab" },
+  { Icon: SiFastlane, name: "Mobile DevOps", desc: "Fastlane · Bitrise", color: "#00f5a0" },
+  { Icon: SiGithubcopilot, name: "GenAI", desc: "Agentic workflows", color: "#f4f4ed" },
 ];
 
 const work = [
@@ -57,7 +66,7 @@ export default function Home() {
 
     <section className="skills shell" id="skills">
       <p className="section-tag">WHAT I WORK WITH</p><h2>MY TECH STACK</h2>
-      <div className="skills-grid">{skills.map(([icon,name,desc])=><div className="skill" key={name}><span>{icon}</span><div><strong>{name}</strong><small>{desc}</small></div></div>)}<div className="experience-card"><strong>14</strong><span>Years building<br/>mobile products</span><a href="#experience">View experience ↗</a></div></div>
+      <div className="skills-grid">{skills.map(({Icon,name,desc,color}, index)=><div className="skill" style={{"--icon-color": color, "--skill-delay": `${index * 55}ms`} as React.CSSProperties} key={name}><span><Icon aria-hidden="true" /></span><div><strong>{name}</strong><small>{desc}</small></div><i className="skill-arrow">↗</i></div>)}<div className="experience-card"><strong>14</strong><span>Years building<br/>mobile products</span><a href="#experience">View experience ↗</a></div></div>
       <div className="skill-strip"><span>ADDITIONAL DEPTH</span><div>Clean Architecture</div><i>✦</i><div>Redux / BLoC</div><i>✦</i><div>Firebase / AWS</div><i>✦</i><div>App Store delivery</div></div>
     </section>
 

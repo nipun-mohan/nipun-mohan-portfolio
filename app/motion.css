@@ -1,0 +1,49 @@
+.aurora { animation: aurora-drift 9s ease-in-out infinite alternate; }
+.phone-main { animation: phone-float 5.5s ease-in-out infinite; }
+.phone-back { animation: phone-back-float 6.5s ease-in-out infinite; }
+.fc-left { animation: card-left-float 4.8s ease-in-out infinite; }
+.fc-right { animation: card-right-float 5.3s ease-in-out infinite; }
+.pulse-ring { animation: ring-breathe 2.8s ease-in-out infinite; }
+.mobile-top i { animation: status-blink 1.8s ease-in-out infinite; }
+.scroll span { display: inline-block; animation: scroll-bounce 1.5s ease-in-out infinite; }
+.about-orbit::before { animation: orbit-turn 20s linear infinite; }
+.ms-one { animation: mini-one 6s ease-in-out infinite; }
+.ms-two { animation: mini-two 7s ease-in-out infinite; }
+.experience-card { position: relative; overflow: hidden; }
+.experience-card::before { content: ""; position: absolute; inset: -80% -30%; background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.09) 50%, transparent 60%); transform: translateX(-60%); animation: card-shine 5s ease-in-out infinite; }
+.skill { position: relative; isolation: isolate; overflow: hidden; transition: transform .28s ease, border-color .28s ease, background .28s ease; }
+.skill::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--icon-color) 18%, transparent), transparent 46%); opacity: 0; transition: opacity .28s; z-index: -1; }
+.skill:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--icon-color) 55%, var(--line)); background: #12162a; }
+.skill:hover::before { opacity: 1; }
+.skill span { color: var(--icon-color); transition: transform .35s ease, box-shadow .35s ease; }
+.skill span svg { width: 23px; height: 23px; }
+.skill:hover span { transform: rotate(-8deg) scale(1.12); box-shadow: 0 0 28px color-mix(in srgb, var(--icon-color) 30%, transparent); }
+.skill-arrow { position: absolute; right: 14px; top: 14px; color: #4f5873; font-style: normal; font-size: 10px; opacity: 0; transform: translate(-5px,5px); transition: .25s; }
+.skill:hover .skill-arrow { opacity: 1; transform: none; color: var(--icon-color); }
+.project { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s; }
+.project:hover { transform: translateY(-7px); border-color: #3a425d; }
+.project-phone { transition: transform .55s cubic-bezier(.2,.8,.2,1), bottom .55s; }
+.project:hover .project-phone { transform: rotate(1deg) translateY(-18px); }
+.chart i { transform-origin: bottom; animation: bars 2.4s ease-in-out infinite; }
+.chart i:nth-child(2) { animation-delay: .18s; }.chart i:nth-child(3) { animation-delay: .32s; }.chart i:nth-child(4) { animation-delay: .48s; }
+.timeline > div { transition: padding .28s, background .28s; }
+.timeline > div:hover { padding-left: 18px; padding-right: 18px; background: #0d1020; }
+.navlinks a { position: relative; transition: color .25s; }
+.navlinks a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -8px; height: 1px; background: var(--lime); transition: right .25s; }
+.navlinks a:hover { color: var(--text); }.navlinks a:hover::after { right: 0; }
+@keyframes aurora-drift { from { transform: translateX(-54%) scale(.9); opacity: .65; } to { transform: translateX(-46%) scale(1.14); opacity: 1; } }
+@keyframes phone-float { 0%,100% { transform: translateX(-25px) rotate(-3deg); } 50% { transform: translateX(-25px) rotate(-1.5deg) translateY(-15px); } }
+@keyframes phone-back-float { 0%,100% { transform: translateX(105px) rotate(10deg); } 50% { transform: translateX(112px) rotate(12deg) translateY(12px); } }
+@keyframes card-left-float { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(-4deg) translateY(-13px); } }
+@keyframes card-right-float { 0%,100% { transform: rotate(5deg); } 50% { transform: rotate(2deg) translateY(12px); } }
+@keyframes ring-breathe { 50% { filter: drop-shadow(0 0 13px rgba(220,255,79,.46)); transform: scale(1.045); } }
+@keyframes status-blink { 50% { opacity: .25; } } @keyframes scroll-bounce { 50% { transform: translateY(7px); } }
+@keyframes orbit-turn { to { transform: rotate(350deg); } }
+@keyframes mini-one { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(-8deg) translateY(-15px); } }
+@keyframes mini-two { 0%,100% { transform: rotate(12deg); } 50% { transform: rotate(8deg) translateY(15px); } }
+@keyframes card-shine { 0%,45% { transform: translateX(-60%); } 70%,100% { transform: translateX(60%); } }
+@keyframes bars { 0%,100% { transform: scaleY(.55); opacity: .55; } 50% { transform: scaleY(1); opacity: 1; } }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(70px) scale(.98); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) { .about,.skills,.work,.experience,.contact { animation: reveal-up both linear; animation-timeline: view(); animation-range: entry 8% cover 28%; } }
+@media(max-width:800px) { .project:hover .project-phone { transform: translateX(50%) rotate(2deg) translateY(-12px); } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .about,.skills,.work,.experience,.contact { animation:none!important; } }
