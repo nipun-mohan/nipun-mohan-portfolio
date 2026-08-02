@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Manrope, Space_Mono } from "next/font/google";
+import { Manrope, Space_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import "./motion.css";
 
 const manrope = Manrope({ variable: "--font-sans", subsets: ["latin"] });
-const editorial = DM_Serif_Display({ variable: "--font-editorial", subsets: ["latin"], weight: "400" });
 const spaceMono = Space_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "700"] });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,5 +27,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${manrope.variable} ${editorial.variable} ${spaceMono.variable}`}>{children}</body></html>;
+  return <html lang="en"><body className={`${manrope.variable} ${spaceMono.variable}`}>{children}</body></html>;
 }
