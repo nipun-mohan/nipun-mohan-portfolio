@@ -37,15 +37,15 @@ export default function Home() {
 
     <section className="hero shell">
       <div className="aurora" />
-      <p className="overline">MOBILE ARCHITECT · STAFF ENGINEER</p>
-      <h1>I&apos;m <em>Nipun Mohan</em><br /><span>I build mobile systems.</span></h1>
-      <p className="intro">14 years turning ambitious product ideas into reliable Android, iOS and cross-platform experiences.</p>
+      <p className="overline">MOBILE ARCHITECT · PRODUCT-MINDED ENGINEER</p>
+      <h1>I turn complexity into<br /><em>mobile experiences</em><span> people love.</span></h1>
+      <p className="intro">I&apos;m Nipun—a mobile architect shaping ambitious ideas into elegant, resilient products across Android, iOS and cross-platform.</p>
       <div className="hero-visual">
         <div className="float-card fc-left"><small>CURRENT FOCUS</small><strong>Architecture at scale</strong><i><span /> Production ready</i></div>
         <div className="phone phone-back"><div className="phone-notch" /><div className="app-dots"><i/><i/><i/></div><div className="app-lines"><b/><b/><b/></div></div>
         <div className="phone phone-main">
           <div className="phone-notch" /><div className="mobile-top"><span>NM</span><i>●</i></div>
-          <p>PLATFORM HEALTH</p><h3>Built to ship.<br/>Designed to last.</h3>
+          <p>PLATFORM HEALTH</p><h3>Fast to feel.<br/>Built to endure.</h3>
           <div className="pulse-card"><div className="pulse-ring">14<small>YRS</small></div><div><small>SYSTEM STATUS</small><strong>Scalable</strong><span>● All layers healthy</span></div></div>
           <div className="mobile-stats"><div><strong>4</strong><small>Platforms</small></div><div><strong>85%+</strong><small>Coverage</small></div></div>
           <div className="mobile-nav"><span>⌂</span><span>▦</span><span>⌁</span><span>◎</span></div>
@@ -56,22 +56,22 @@ export default function Home() {
     </section>
 
     <section className="about shell" id="about">
-      <p className="section-tag">GET TO KNOW ME</p><h2>WHO AM I?</h2>
+      <p className="section-tag">BEHIND THE BUILDS</p><h2>ENGINEERING,<br/><em>WITH EMPATHY.</em></h2>
       <div className="about-orbit">
         <div className="mini-screen ms-one"><small>CODE QUALITY</small><strong>85%+</strong><span>test coverage</span></div>
-        <div className="about-copy"><p>I&apos;m a mobile architect who cares equally about clean systems and the people using them.</p><p>From Walmart-scale retail to accessible healthcare and real-time transportation, I make hard engineering problems feel simple.</p><a className="pill" href="/nipun-mohan-resume.pdf" target="_blank">View my résumé <b>↗</b></a></div>
+        <div className="about-copy"><p>I believe the best architecture disappears into the experience: intuitive for the customer, dependable for the business, and joyful for engineers to evolve.</p><p>From retail at Walmart scale to accessible healthcare and real-time mobility, I&apos;ve spent 14 years making demanding systems feel beautifully simple.</p><a className="pill" href="/nipun-mohan-resume.pdf" target="_blank">Read my story <b>↗</b></a></div>
         <div className="mini-screen ms-two"><small>PRODUCT REACH</small><strong>Millions</strong><span>of app users</span></div>
       </div>
     </section>
 
     <section className="skills shell" id="skills">
-      <p className="section-tag">WHAT I WORK WITH</p><h2>MY TECH STACK</h2>
+      <p className="section-tag">TOOLS OF THE CRAFT</p><h2>THE STACK BEHIND<br/><em>THE EXPERIENCE.</em></h2>
       <div className="skills-grid">{skills.map(({Icon,name,desc,color}, index)=><div className="skill" style={{"--icon-color": color, "--skill-delay": `${index * 55}ms`} as React.CSSProperties} key={name}><span><Icon aria-hidden="true" /></span><div><strong>{name}</strong><small>{desc}</small></div><i className="skill-arrow">↗</i></div>)}<div className="experience-card"><strong>14</strong><span>Years building<br/>mobile products</span><a href="#experience">View experience ↗</a></div></div>
       <div className="skill-strip"><span>ADDITIONAL DEPTH</span><div>Clean Architecture</div><i>✦</i><div>Redux / BLoC</div><i>✦</i><div>Firebase / AWS</div><i>✦</i><div>App Store delivery</div></div>
     </section>
 
     <section className="work shell" id="work">
-      <div className="work-head"><div><p className="section-tag">SELECTED SYSTEMS</p><h2>THE WORK<br/>CLOSEST TO<br/><em>MY HEART</em></h2></div><p>Not just screens—platform decisions that helped teams move faster and products hold up under real-world pressure.</p></div>
+      <div className="work-head"><div><p className="section-tag">SELECTED SYSTEMS</p><h2>WORK THAT<br/>MOVED THE<br/><em>NEEDLE.</em></h2></div><p>Beyond polished screens: the architecture, product thinking and quiet technical decisions that helped teams move faster—and products stand up to the real world.</p></div>
       <div className="project-stack">{work.map((item)=><article className={`project ${item.accent}`} key={item.company}>
         <div className="project-copy"><span>{item.number} · {item.company}</span><h3>{item.title}</h3><p>{item.body}</p></div>
         <div className="project-phone"><div className="project-notch"/><small>{item.company}</small><strong>{item.metric}</strong><span>{item.label}</span><div className="chart"><i/><i/><i/><i/></div></div>
@@ -79,9 +79,9 @@ export default function Home() {
       </article>)}</div>
     </section>
 
-    <section className="experience shell" id="experience"><p className="section-tag">THE JOURNEY</p><h2>BUILT ONE RELEASE<br/>AT A TIME.</h2><div className="timeline">{timeline.map(([date,company,role])=><div key={company}><span>{date}</span><strong>{company}</strong><p>{role}</p><i>↗</i></div>)}</div></section>
+    <section className="experience shell" id="experience"><p className="section-tag">THE JOURNEY</p><h2>FOURTEEN YEARS.<br/><em>ONE CLEAR OBSESSION.</em></h2><p className="experience-lede">Make mobile products simpler to use, safer to change, and stronger with every release.</p><div className="timeline">{timeline.map(([date,company,role])=><div key={company}><span>{date}</span><strong>{company}</strong><p>{role}</p><i>↗</i></div>)}</div></section>
 
-    <section className="contact shell"><div className="contact-card"><p className="section-tag dark">LET&apos;S BUILD SOMETHING USEFUL</p><h2>HAVE A COMPLEX<br/>MOBILE PROBLEM?</h2><p>I&apos;m always happy to talk architecture, product engineering, or the next ambitious mobile idea.</p><a className="contact-button" href="mailto:nipunmohanan@gmail.com"><span>nipunmohanan@gmail.com</span><b>START A CONVERSATION ↗</b></a></div></section>
+    <section className="contact shell"><div className="contact-card"><p className="section-tag dark">LET&apos;S MAKE SOMETHING MATTER</p><h2>YOUR NEXT GREAT<br/><em>MOBILE EXPERIENCE</em><br/>STARTS HERE.</h2><p>Bring the ambitious idea, the stubborn architecture problem, or the product that deserves a better foundation. I&apos;d love to hear about it.</p><a className="contact-button" href="mailto:nipunmohanan@gmail.com"><span>nipunmohanan@gmail.com</span><b>START A CONVERSATION ↗</b></a></div></section>
     <footer className="shell"><span>© 2026 Nipun Mohan</span><a href="#top">Back to top ↑</a></footer>
   </main>;
 }

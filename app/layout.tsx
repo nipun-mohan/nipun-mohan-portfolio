@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Serif_Display, Manrope, Space_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import "./motion.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const manrope = Manrope({ variable: "--font-sans", subsets: ["latin"] });
+const editorial = DM_Serif_Display({ variable: "--font-editorial", subsets: ["latin"], weight: "400" });
+const spaceMono = Space_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "700"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -14,18 +15,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const base = `${protocol}://${host}`;
   return {
     metadataBase: new URL(base),
-    title: "Nipun Mohan — Mobile Architect",
-    description: "Mobile Architect and Staff Engineer building reliable Android, iOS, React Native, and Flutter products at scale.",
+    title: "Nipun Mohan — Mobile Architect & Product Engineer",
+    description: "I design mobile systems that feel effortless to use and remain dependable at scale.",
     openGraph: {
       title: "Nipun Mohan — Mobile Architect",
-      description: "14 years of engineering mobile products that move at scale.",
+      description: "Thoughtful mobile architecture. Beautiful product experiences. Built to last.",
       images: [{ url: `${base}/og.png`, width: 1200, height: 630, alt: "Nipun Mohan — Mobile Architect" }],
       type: "website",
     },
-    twitter: { card: "summary_large_image", title: "Nipun Mohan — Mobile Architect", description: "14 years of engineering mobile products that move at scale.", images: [`${base}/og.png`] },
+    twitter: { card: "summary_large_image", title: "Nipun Mohan — Mobile Architect", description: "Thoughtful mobile architecture. Beautiful product experiences. Built to last.", images: [`${base}/og.png`] },
   };
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${geistSans.variable} ${geistMono.variable}`}>{children}</body></html>;
+  return <html lang="en"><body className={`${manrope.variable} ${editorial.variable} ${spaceMono.variable}`}>{children}</body></html>;
 }
